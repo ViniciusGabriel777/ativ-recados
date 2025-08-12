@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mural de Recados</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">Mural de Recados</a>
+            <div class="user-display">
+                <span class="user-name"></span>
+                <img src="surfista.png" alt="Avatar do Usuário" class="user-avatar" />
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <section class="recados-section">
+            <div class="recados-header">
+                <h2>Recados</h2>
+                <div class="recados-controls">
+                    <button id="btn-ordenar-autor" type="button" aria-pressed="false" class="btn-control">
+                        Ordenar por autor (A→Z)
+                    </button>
+                    <button id="btn-ordenar-data" type="button" aria-pressed="false" class="btn-control">
+                        Ordenar por data
+                    </button>
+                    <button id="btn-atualizar" type="button" class="btn-control">
+                        Atualizar
+                    </button>
+                </div>
+            </div>
+            
+            <ul id="recado-list" class="recado-list" aria-live="polite"></ul>
+            <div id="mensagem-erro" class="error-message" hidden></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Mural de Recados | Desenvolvido por Vinicius Gabriel</p>
+        </div>
+    </footer>
+
+    <button id="btn-add-recado" class="floating-btn">
+        +
+    </button>
+
+    <div id="modal-adicionar-recado" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Novo Recado</h3>
+                <button class="modal-close-btn">&times;</button>
+            </div>
+            <form id="form-recado">
+                <div class="form-group">
+                    <label for="input-autor">Seu nome:</label>
+                    <input type="text" id="input-autor" required>
+                </div>
+                <div class="form-group">
+                    <label for="input-mensagem">Recado:</label>
+                    <textarea id="input-mensagem" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Publicar Recado</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
